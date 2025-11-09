@@ -1,0 +1,58 @@
+generator client {
+  provider      = "prisma-client-js"
+  engineType    = "binary"
+  binaryTargets = ["native", "debian-openssl-1.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Product {
+  id            Int       @id @default(autoincrement())
+  name          String
+  description   String?
+  images        Json?
+  videos        String[]
+  colors        Json?
+  originalPrice Decimal   @default(0)
+  price         Decimal
+  inStock       Boolean   @default(true)
+  size          String?
+  weight        String?
+  material      String?
+  category      String @default("general")
+  features      String[]
+  rating        Float? @default(5)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+  reviews       Review[] 
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id          Int      @id @default(autoincrement())
+  product     Product  @relation(fields: [productId], references: [id])
+  productId   Int
+  name        String
+  comment     String
+  rating      Float    @default(5)
+  ip          String?   // ذخیره آی‌پی (اختیاری) برای کنترل
+  isApproved  Boolean  @default(false) // پیش‌فرض: نیاز به تایید مدیریت
+  createdAt   DateTime @default(now())
+}

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@font-face {
+    font-family: shabnam1;
+    src: url('/fonts/Shabnam.ttf');
+    font-display: swap;
+}
+@font-face {
+    font-family: iraniansans;
+    src: url('/fonts/Iraniansans.ttf');
+    font-display: swap;
+}
+@font-face {
+    font-family: Yekan;
+    src: url('/fonts/Yekan.ttf');
+    font-display: swap;
+}
+body {
+    background: #ffffff;
+    color: aliceblue;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    direction: rtl;
+    font-family: "Yekan", "iraniansans", Arial, sans-serif;
+    color:black;
+
+}
+a{
+    text-decoration: none;
+}
